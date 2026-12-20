@@ -1,0 +1,36 @@
+name: Module CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: fmt, validate and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform fmt
+        run: terraform fmt -recursive -check
+
+      - name: Init module
+        run: terraform init -backend=false -input=false
+
+      - name: Validate module
+        run: terraform validate
+
+      - name: Validate example
+        run: terraform init -backend=false -input=false && terraform validate
+        working-directory: examples/basic
+
+      - name: Terraform test (mocked provider, no Azure credentials)
+        run: terraform test
