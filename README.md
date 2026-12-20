@@ -83,3 +83,5 @@ CI runs `terraform fmt -check`, `validate` (module + example) and `terraform tes
 ## Scope
 
 This module covers the storage account itself. A production landing zone would additionally use a private endpoint + DNS zone, diagnostic settings into Log Analytics, Defender for Storage and customer-managed keys – those are intentionally left to composing modules.
+
+> **Enabling CI:** copy [`ci/terraform-ci.yml`](ci/terraform-ci.yml) to `.github/workflows/ci.yml` once. The file is kept here because the first push was made by a GitHub App without the `workflows` permission.
